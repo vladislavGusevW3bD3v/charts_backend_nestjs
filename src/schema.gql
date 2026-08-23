@@ -1,0 +1,67 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Category {
+  color: String
+  id: ID!
+  name: String!
+  type: CategoryType!
+}
+
+type CategoryTotal {
+  category: Category!
+  total: Float!
+}
+
+enum CategoryType {
+  EXPENSE
+  INCOME
+}
+
+input CreateCategoryInput {
+  color: String
+  name: String!
+  type: CategoryType!
+}
+
+input CreateTransactionInput {
+  amount: Float!
+  categoryId: String!
+  date: DateTime!
+  description: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createCategory(input: CreateCategoryInput!): Category!
+  createTransaction(input: CreateTransactionInput!): Transaction!
+}
+
+type Query {
+  categories: [Category!]!
+  transactions: [Transaction!]!
+  transactionsByCategory(input: TransactionsFilterInput): [CategoryTotal!]!
+  transactionsByFilter(input: TransactionsFilterInput): [Transaction!]!
+}
+
+type Transaction {
+  amount: Float!
+  category: Category!
+  categoryId: String!
+  date: DateTime!
+  description: String
+  id: ID!
+}
+
+input TransactionsFilterInput {
+  categoryId: String
+  categoryName: String
+  categoryType: CategoryType
+  from: DateTime
+  to: DateTime
+}

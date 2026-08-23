@@ -1,0 +1,30 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Category {
+  id           String        @id @default(cuid())
+  name         String        @unique @db.Citext
+  type         CategoryType
+  color        String?
+  transactions Transaction[]
+}
+
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  amount      Decimal  @db.Decimal(10, 2)
+  date        DateTime
+  description String?
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  String
+}
